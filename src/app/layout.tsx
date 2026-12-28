@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050505",
+  themeColor: "#FFB1C8",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -39,7 +39,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="dark">
-      <body className="bg-base text-text-main font-sans antialiased selection:bg-white selection:text-black min-h-screen">
+      <body className="bg-ink text-text-main font-sans antialiased min-h-screen">
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </body>
     </html>

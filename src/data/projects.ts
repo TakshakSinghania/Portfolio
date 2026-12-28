@@ -12,7 +12,7 @@ export interface Project {
   demoUrl?: string;
   stack: string[];
   image: string;
-  color?: string; // used inside modal
+  color: string; // the caption brick on the project wall
   overview: string;
   problem: string;
   architecture: string[];
@@ -54,7 +54,7 @@ export const PROJECTS: Project[] = [
       "Tailwind CSS",
     ],
     image: "/images/projects/sentosa.jpg",
-    color: "#8C8275",
+    color: "#CBE6D8",
     overview:
       "Sentosa is a production full-stack restaurant operations and tabletop QR ordering platform. It couples zero-download mobile ordering with an authoritative server-side pricing engine, tabletop cryptographic session scoping, live WebSocket kitchen ticket feeds (KDS), and idempotent payment verification.",
     problem:
@@ -117,7 +117,7 @@ export const PROJECTS: Project[] = [
       "Docker",
     ],
     image: "/images/projects/payflow.svg",
-    color: "#8C8275",
+    color: "#FFB1C8",
     overview:
       "A high-reliability payment lifecycle engine and distributed webhook delivery system engineered to prevent race conditions across concurrent capture and refund requests while ensuring guaranteed asynchronous event delivery.",
     problem:
@@ -178,9 +178,9 @@ export const PROJECTS: Project[] = [
       "OpenStreetMap Vector Data",
     ],
     image: "/images/projects/routewise.svg",
-    color: "#8C8275",
+    color: "#FFD25E",
     overview:
-      "A spatial routing and graph computation engine built on OpenStreetMap vector data across 5 global downtown districts, capable of modeling 14,000+ street nodes and computing optimal multi-stop delivery tours.",
+      "A spatial routing and graph computation engine built on OpenStreetMap vector data across 5 global downtown districts, with 4,400 to 6,400 road nodes per city, that finds shortest routes and plans multi-stop delivery tours.",
     problem:
       "Standard naive Dijkstra implementations on large spatial graphs suffer from O(V²) runtime complexity, causing noticeable browser freeze. Furthermore, multi-stop delivery planning (Travelling Salesperson Problem) scales at O(N!), becoming unsolvable through brute force.",
     architecture: [
@@ -207,10 +207,10 @@ export const PROJECTS: Project[] = [
       },
     ],
     results: [
-      { label: "Spatial Graph Scale", value: "14,000+ street nodes modeled", verified: true },
+      { label: "Road Graph Size", value: "4.4K–6.4K nodes per city", verified: true },
       { label: "Frontier Extraction", value: "O(log V) MinHeap priority queue", verified: true },
       { label: "Global Downtowns", value: "5 cities indexed", verified: true },
-      { label: "Automated Benchmarks", value: "10 automated test suites", verified: true },
+      { label: "Automated Tests", value: "285 backend tests, run in CI", verified: true },
     ],
     interactiveDemoType: "graph",
   },
@@ -233,7 +233,7 @@ export const PROJECTS: Project[] = [
       "Jest",
     ],
     image: "/images/projects/ghosttyper.svg",
-    color: "#8C8275",
+    color: "#FFEFF3",
     overview:
       "An autonomous background keystroke synthesizer and developer productivity tool. It emulates natural human typing cadences with Gaussian timing jitter, allowing code streaming into background browser tabs or desktop IDEs without overwriting or interfering with the system clipboard.",
     problem:
@@ -291,7 +291,7 @@ export const PROJECTS: Project[] = [
       "CallMissed API",
     ],
     image: "/images/projects/vox.png",
-    color: "#E7E0D2",
+    color: "#FF7A5F",
     overview:
       "Multimodal AI platform combining real-time voice interaction, streaming AI conversations, and image generation in one interface. Engineered with low-latency full-duplex WebRTC audio streaming, Server-Sent Events, and parametric diffusion synthesis.",
     problem:
@@ -329,6 +329,176 @@ export const PROJECTS: Project[] = [
       { label: "Multimodal Workspaces", value: "Voice, Chat & Image Studio", verified: true },
       { label: "Credential Exposure", value: "0% (strict server-side isolation)", verified: true },
       { label: "Architecture", value: "Next.js App Router + LiveKit", verified: true },
+    ],
+  },
+  {
+    id: "flowforge",
+    number: "06",
+    title: "FlowForge",
+    subtitle: "Distributed Job Processing & DAG Workflow Platform",
+    tagline:
+      "Background jobs and workflows across a fleet of workers, with leases, fencing tokens and a real-time dashboard.",
+    category: "DISTRIBUTED SYSTEMS / JOB QUEUES",
+    year: "2026",
+    status: "CORE SYSTEM",
+    featured: true,
+    github: "https://github.com/TakshakSinghania/FlowForge",
+    stack: [
+      "TypeScript",
+      "PostgreSQL",
+      "Redis",
+      "React",
+      "Node.js",
+      "Express",
+      "Prisma",
+      "Socket.IO",
+      "Playwright",
+    ],
+    image: "/images/projects/flowforge.png",
+    color: "#FFD25E",
+    overview:
+      "FlowForge runs background jobs and DAG workflows across a fleet of workers. Services submit work over a REST API or a typed SDK, workers claim it with leases and fencing tokens, and whatever keeps failing moves to a dead-letter queue. A real-time dashboard shows queues, workers and the full lifecycle of every job.",
+    problem:
+      "Moving slow work out of the request path is harder than putting a message on a list. A worker can crash mid-job, a stalled worker can finish a job someone else already took over, a Redis restart can drop the queue, and a burst of high-priority work can starve everything else.",
+    architecture: [
+      "Durable Dispatch: Each job and its outbox event commit in one PostgreSQL transaction, then a scheduler moves them to Redis in batches using LISTEN/NOTIFY and SKIP LOCKED.",
+      "Rebuildable Queue Index: PostgreSQL is the source of truth. Redis only holds the ready and delayed sets, and a reconciler restores them if Redis loses data.",
+      "Leases & Fencing: Every claim carries a lease and a version number, so a worker whose lease expired cannot overwrite the new owner's result.",
+      "Workflows & Schedules: DAG workflows run independent steps in parallel and stop on permanent failure. Time-zone-aware cron schedules fire once even with several schedulers running.",
+      "Operations Dashboard: React app updated live over Socket.IO, with a visual workflow builder, per-job history and logs, and bulk retry for dead-lettered jobs.",
+    ],
+    technicalDecisions: [
+      {
+        decision: "Transactional Outbox over Direct Queue Writes",
+        rationale:
+          "Writing to PostgreSQL and then to Redis can lose a job if the process dies in between. One transaction closes that gap, and duplicate delivery is harmless because claiming is a compare-and-set.",
+      },
+      {
+        decision: "Earliest-Deadline-First Priorities",
+        rationale:
+          "Each priority adds a fixed amount of slack to the enqueue time, so critical work runs first but low-priority work can never starve.",
+      },
+      {
+        decision: "Fencing Tokens on Every Write",
+        rationale:
+          "Logs, completions and failures must present the current lease version, so a worker that wakes up late is rejected instead of corrupting the result.",
+      },
+    ],
+    results: [
+      { label: "Automated Tests", value: "127 unit, integration & web tests", verified: true },
+      { label: "Benchmark Correctness", value: "45,300 jobs, 0 lost, 0 run twice", verified: true },
+      { label: "Peak Local Throughput", value: "2,328 no-op jobs/s on one machine", verified: true },
+      { label: "Job Priorities", value: "4 levels, starvation-free", verified: true },
+    ],
+  },
+  {
+    id: "rickety",
+    number: "07",
+    title: "Rickety",
+    subtitle: "A Café Website Where Every Table Wobbles",
+    tagline:
+      "Realistic WebGL coffee stains, live ballpoint characters and playful QR table ordering, built without a UI framework.",
+    category: "CREATIVE FRONT-END / WEBGL",
+    year: "2026",
+    status: "PRODUCTION",
+    featured: true,
+    github: "https://github.com/TakshakSinghania/Rickety",
+    demoUrl: "https://rickety.vercel.app",
+    stack: [
+      "TypeScript",
+      "WebGL",
+      "Canvas 2D",
+      "Vite",
+      "Node.js",
+      "Express",
+      "SQLite",
+      "SSE",
+    ],
+    image: "/images/projects/rickety.png",
+    color: "#CBE6D8",
+    overview:
+      "Rickety is the website of a made-up café where every table wobbles, so coffee gets spilled and somebody draws a face on the stain. A WebGL shader paints the stains and a ballpoint pen draws characters on top, live, line by line. The same characters then run the table ordering: guests put them on a tray, watch them get poured, and see them walk to the table.",
+    problem:
+      "Most café websites are a large photo, a menu and a map. Rickety starts from a flaw instead, a table that rocks, and lets that one idea shape the lettering, motion, menu, ordering and staff screen.",
+    architecture: [
+      "Coffee Stain Shader: One hidden WebGL canvas paints every stain, melting circles into a single outline and gathering colour at the rim as it dries. A simpler painted version takes over without WebGL.",
+      "Ballpoint Pen Engine: Canvas 2D lines wander, change weight and are redrawn a few times a second, so drawings feel alive even when still.",
+      "Seeded Characters: Every spill picks its own shape, eyes, hat, shoes and name, and the same seed always gives the same character.",
+      "Table Ordering: Express and SQLite back the guest tray, order tracker and staff screen, with live updates over Server-Sent Events.",
+      "Serverless Live Demo: The public demo swaps the API for a browser-only version that uses the same prices and ordering rules.",
+    ],
+    technicalDecisions: [
+      {
+        decision: "Colour Stored as Light Absorption",
+        rationale:
+          "Each drink records how strongly it absorbs red, green and blue, so thin edges come out golden and deep pools nearly black, as they do on real paper.",
+      },
+      {
+        decision: "No UI Framework",
+        rationale:
+          "Three small TypeScript pages share one pen, one shader and one cast, which keeps the home page at about 23 kB of gzipped JavaScript.",
+      },
+      {
+        decision: "Accessible HTML Under the Drawings",
+        rationale:
+          "Real headings, lists and buttons sit beneath the canvas, with keyboard support, spoken order updates and a still version for reduced motion.",
+      },
+    ],
+    results: [
+      { label: "Automated Tests", value: "12 ordering, character & demo tests", verified: true },
+      { label: "Home Page JavaScript", value: "~23 kB gzipped", verified: true },
+      { label: "Hand-Coded Cast", value: "14 characters, plus random spills", verified: true },
+      { label: "Text Contrast", value: "7.45:1 ballpoint on paper", verified: true },
+    ],
+  },
+  {
+    id: "shh",
+    number: "08",
+    title: "Shh",
+    subtitle: "A Portfolio Told by a Bedroom While Its Owner Sleeps",
+    tagline:
+      "A hand-drawn WebGL2 room where your pointer is a torch that turns white pen into watercolour.",
+    category: "CREATIVE FRONT-END / WEBGL2 / AUDIO",
+    year: "2026",
+    status: "PRODUCTION",
+    featured: true,
+    github: "https://github.com/TakshakSinghania/Shh",
+    demoUrl: "https://shh-takshak.vercel.app",
+    stack: ["TypeScript", "WebGL2", "Web Audio", "Vite"],
+    image: "/images/projects/shh.webp",
+    color: "#FFB1C8",
+    overview:
+      "It is the middle of the night and I am asleep, so my room does the portfolio for me. The pointer is a torch: wherever it goes, white pen on blue turns into watercolour, and the furniture wakes up and talks. Every line and every sound on the page is made in code.",
+    problem:
+      "Most portfolios are the owner talking about themselves. Shh hands the job to the room, so scrolling becomes a night passing, light becomes the interface, and skills are shown through things to play with instead of a list.",
+    architecture: [
+      "Two-State Lighting: The room is drawn once and coloured twice, as white pen on blue and as watercolour on paper. One WebGL2 shader chooses between them and hatches the edge of the torchlight.",
+      "Triangle-Based Pen: Lines are written as triangles instead of pixels, so the whole room can shimmer at once like hand-drawn animation.",
+      "Synthesised Sound: Short sounds are computed sample by sample and played through Web Audio, including a guitar whose strings can be brushed.",
+      "Scroll as Time: Scrolling walks the camera around the room while its clock runs from 03:12 to 07:00.",
+    ],
+    technicalDecisions: [
+      {
+        decision: "Everything Drawn in Code",
+        rationale:
+          "With no illustrations, photos, icon packs or recordings, the page needs only about 42 kB of gzipped JavaScript and one font.",
+      },
+      {
+        decision: "Separate Moving and Still Drawings",
+        rationale:
+          "Faces and arms are redrawn every few frames while the furniture behind them is drawn once, which keeps the animation light.",
+      },
+      {
+        decision: "Real Text Beneath the Canvas",
+        rationale:
+          "Every essential word is ordinary HTML in reading order, so the site works with a keyboard or screen reader, and still reads as a plain page without WebGL2.",
+      },
+    ],
+    results: [
+      { label: "Page JavaScript", value: "~42 kB gzipped", verified: true },
+      { label: "Sounds Made in Code", value: "71, with no recordings", verified: true },
+      { label: "Images & Icon Packs", value: "0 used in the room", verified: true },
+      { label: "Automated Tests", value: "5 drawing, text & sound tests", verified: true },
     ],
   },
 ];
