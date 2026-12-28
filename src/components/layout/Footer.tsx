@@ -4,6 +4,7 @@ import React, { useRef, useState } from "react";
 import ScrollHeading from "@/components/ui/ScrollHeading";
 import WaitingCrowd from "./WaitingCrowd";
 import { RESUME_DATA } from "@/data/resume";
+import { scrollPageTo } from "@/lib/utils";
 
 const { email, github, linkedin, codechef } = RESUME_DATA.contact;
 
@@ -19,6 +20,7 @@ const BUTTON =
 
 export default function Footer() {
   const waveRef = useRef<(() => void) | null>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState(false);
 
   const copyEmail = async () => {
@@ -30,6 +32,11 @@ export default function Footer() {
     setCopied(true);
     waveRef.current?.();
     setTimeout(() => setCopied(false), 2500);
+  };
+
+  // The button scrolls into view before the crowd does, so bring them on stage first.
+  const startWave = () => {
+    if (stageRef.current) scrollPageTo(stageRef.current, () => waveRef.current?.());
   };
 
   return (
@@ -77,19 +84,20 @@ export default function Footer() {
       </div>
 
       <div className="px-6 md:px-12 lg:px-16 xl:px-20 mt-14 md:mt-20 flex flex-wrap items-center gap-3">
-        <button onClick={() => waveRef.current?.()} className={`${BUTTON} motion-reduce:hidden`}>
+        <button onClick={startWave} className={`${BUTTON} motion-reduce:hidden`}>
           Start a wave
         </button>
-        <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className={BUTTON}>
+        <button onClick={() => scrollPageTo(0)} className={BUTTON}>
           Back to top
         </button>
       </div>
 
-      {/* The name stands behind the crowd, like letters on a hillside. */}
-      <div className="relative mt-8 md:mt-4 select-none">
+      {/* The name stands behind the crowd, like letters on a hillside. Its glyphs reach up over the
+          buttons, so it must not catch clicks. */}
+      <div ref={stageRef} className="relative mt-8 md:mt-4 select-none">
         <div
           aria-hidden="true"
-          className="text-center font-bold text-tomato leading-[0.8] tracking-[-0.06em] text-[23.5vw] whitespace-nowrap"
+          className="pointer-events-none text-center font-bold text-tomato leading-[0.8] tracking-[-0.06em] text-[23.5vw] whitespace-nowrap"
         >
           TAKSHAK
         </div>
