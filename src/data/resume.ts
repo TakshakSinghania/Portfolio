@@ -2,9 +2,7 @@ export interface ExperienceItem {
   role: string;
   organization: string;
   period: string;
-  type: string;
   highlights: string[];
-  tech: string[];
 }
 
 export interface EducationItem {
@@ -33,70 +31,95 @@ export const RESUME_DATA = {
     email: "takshaksinghania1@gmail.com",
     phone: "(+91) 9351595646",
     github: "https://github.com/TakshakSinghania",
-    linkedin: "https://www.linkedin.com/in/takshak-singhania-a67661292/",
+    linkedin: "https://www.linkedin.com/in/takshak-singhania/",
     codechef: "https://www.codechef.com/users/takshak19",
   },
   summary:
-    "Software Engineering student at IIIT Bhopal with experience building high-throughput web applications and full-stack systems using TypeScript, React, Node.js, PostgreSQL, Redis, and REST APIs. Experienced in collaborative development, distributed concurrency control, algorithmic optimization, and CI/CD pipelines through development teams.",
+    "ECE undergraduate at IIIT Bhopal building full-stack applications and backend systems with TypeScript, React, Node.js, PostgreSQL and Redis. Hands-on project work in distributed job processing, concurrency control, database design and real-time features, verified with automated tests.",
   education: [
     {
       institution: "Indian Institute of Information Technology, Bhopal",
       degree: "B.Tech. in Electronics and Communication Engineering",
-      period: "Sept 2023 – Jun 2027",
+      period: "Sep 2023 – Jun 2027",
       coursework: [
-        "Data Structures & Algorithms",
-        "Operating Systems",
+        "Data Structures and Algorithms",
         "Object-Oriented Programming",
-        "Database Management Systems",
+        "Operating Systems",
+        "DBMS",
       ],
     },
   ] as EducationItem[],
-  experience: [] as ExperienceItem[],
+  experience: [
+    {
+      role: "Web Development Lead (part-time)",
+      organization: "Axios Development Club, IIIT Bhopal",
+      period: "Sep 2025 – Present",
+      highlights: [
+        "Lead a 6-member team in Agile sprints, maintaining code quality through GitHub pull-request reviews and CI checks.",
+        "Automated build and deployment workflows with GitHub Actions.",
+      ],
+    },
+    {
+      role: "Full Stack Engineer Intern",
+      organization: "ZeTheta Algorithms Pvt Ltd",
+      period: "Sep 2026 – Nov 2026",
+      highlights: [
+        "Developed a multi-step loan application form across the frontend and backend.",
+        "Built a custom API integration as part of a full-stack engineering assignment.",
+      ],
+    },
+  ] as ExperienceItem[],
   skills: [
     {
       title: "Languages",
-      skills: ["TypeScript", "JavaScript (ES6+)", "SQL", "C/C++", "Java", "Go"],
+      skills: ["TypeScript", "JavaScript", "SQL", "Python", "C/C++"],
     },
     {
-      title: "Backend & Systems",
+      title: "Frontend",
+      skills: ["React", "Next.js", "TanStack Query", "Zustand", "Tailwind CSS", "Vite", "HTML", "CSS"],
+    },
+    {
+      title: "Backend",
       skills: [
         "Node.js",
-        "Express.js",
-        "PostgreSQL",
-        "Redis",
-        "BullMQ",
-        "Row-Level Locking",
+        "Express",
         "REST APIs",
-        "API Security",
+        "WebSockets (Socket.IO)",
+        "Zod validation",
+        "JWT and session auth",
+        "RBAC",
       ],
     },
     {
-      title: "Frontend & Interaction",
+      title: "Databases",
+      skills: ["PostgreSQL", "Redis", "Prisma ORM", "schema design", "indexing", "transactions", "migrations"],
+    },
+    {
+      title: "Testing & tools",
       skills: [
-        "React",
-        "Next.js",
-        "Tailwind CSS",
-        "Framer Motion",
-        "DOM Manipulation",
-        "Responsive Architecture",
-        "WebSockets",
+        "Vitest",
+        "Jest",
+        "Supertest",
+        "React Testing Library",
+        "Git",
+        "GitHub Actions (CI/CD)",
+        "Docker",
+        "macOS/Unix",
       ],
     },
     {
-      title: "DevOps & Testing",
-      skills: ["Docker", "Docker Compose", "Git / GitHub", "GitHub Actions", "Jest", "Supertest", "Linux"],
+      title: "Core concepts",
+      skills: [
+        "Data Structures & Algorithms",
+        "Graph Algorithms",
+        "OOP",
+        "Concurrency Control",
+        "Distributed Systems",
+      ],
     },
   ] as SkillCategory[],
   achievements: [
-    {
-      headline: "300+ Solved Questions",
-      platform: "LeetCode",
-      detail: "Mastery of advanced algorithmic concepts, graph theory, priority queues, and dynamic programming.",
-    },
-    {
-      headline: "3-Star Competitive Programmer",
-      platform: "CodeChef",
-      detail: "Demonstrated strong algorithmic problem-solving under real-time constraints.",
-    },
+    { headline: "300+ problems solved", platform: "LeetCode" },
+    { headline: "3-star rating", platform: "CodeChef, peak rating 1779" },
   ],
 };

@@ -38,8 +38,8 @@ export default function Navigation({ onOpenResume }: NavigationProps) {
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 w-full ${
         isScrolled
-          ? "bg-[#060606]/90 backdrop-blur-md border-b border-surface-border py-4"
-          : "bg-transparent py-6 border-b border-[#0A0A0A]/10"
+          ? "bg-ink/90 backdrop-blur-md border-b border-surface-border py-4"
+          : "bg-transparent py-6 border-b border-ink/10"
       }`}
     >
       <div className="w-full px-6 md:px-12 lg:px-16 xl:px-20 flex items-center justify-between">
@@ -60,14 +60,14 @@ export default function Navigation({ onOpenResume }: NavigationProps) {
               onClick={() => scrollToSection(link.id)}
               className={`relative py-1 focus:outline-none group transition-colors duration-200 ${
                 isScrolled
-                  ? "text-text-muted hover:text-beige"
-                  : "text-[#0A0A0A]/70 hover:text-[#0A0A0A] font-semibold"
+                  ? "text-text-muted hover:text-pink"
+                  : "text-ink/70 hover:text-ink font-semibold"
               }`}
             >
               <span>{link.label}</span>
               <span
                 className={`absolute bottom-0 left-0 w-0 h-[1.5px] transition-all duration-200 group-hover:w-full ${
-                  isScrolled ? "bg-beige" : "bg-[#0A0A0A]"
+                  isScrolled ? "bg-pink" : "bg-ink"
                 }`}
               />
             </button>
@@ -77,8 +77,8 @@ export default function Navigation({ onOpenResume }: NavigationProps) {
             onClick={onOpenResume}
             className={`flex items-center space-x-1.5 px-3 py-1.5 rounded transition-all duration-200 font-semibold focus:outline-none ${
               isScrolled
-                ? "text-beige hover:text-white border border-beige/25 hover:border-beige/50"
-                : "text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-[#F5F3EE] border border-[#0A0A0A]/25"
+                ? "text-pink hover:text-white border border-pink/25 hover:border-pink/50"
+                : "text-ink hover:bg-ink hover:text-pink border border-ink/25"
             }`}
             aria-label="View Takshak Singhania Resume"
           >
@@ -93,8 +93,8 @@ export default function Navigation({ onOpenResume }: NavigationProps) {
             onClick={onOpenResume}
             className={`text-[10px] font-mono px-2 py-1 rounded border font-semibold ${
               isScrolled
-                ? "border-surface-border text-beige"
-                : "border-[#0A0A0A]/25 text-[#0A0A0A]"
+                ? "border-surface-border text-pink"
+                : "border-ink/25 text-ink"
             }`}
           >
             RESUME ↗
@@ -103,7 +103,7 @@ export default function Navigation({ onOpenResume }: NavigationProps) {
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className={`p-1.5 focus:outline-none ${
-              isScrolled ? "text-white" : "text-[#0A0A0A]"
+              isScrolled ? "text-white" : "text-ink"
             }`}
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
           >
@@ -117,8 +117,8 @@ export default function Navigation({ onOpenResume }: NavigationProps) {
         <div
           className={`md:hidden px-6 py-6 border-b transition-all ${
             isScrolled
-              ? "bg-[#0D0D0E]/95 backdrop-blur-xl border-surface-border"
-              : "bg-[#F5F3EE] border-[#0A0A0A]/10 text-[#0A0A0A]"
+              ? "bg-ink/95 backdrop-blur-xl border-surface-border"
+              : "bg-pink border-ink/10 text-ink"
           }`}
         >
           <div className="flex flex-col space-y-4 text-xs font-mono tracking-widest">
@@ -129,7 +129,7 @@ export default function Navigation({ onOpenResume }: NavigationProps) {
                 className={`text-left py-1 transition-colors ${
                   isScrolled
                     ? "text-text-muted hover:text-white"
-                    : "text-[#0A0A0A]/80 hover:text-[#0A0A0A] font-semibold"
+                    : "text-ink/80 hover:text-ink font-semibold"
                 }`}
               >
                 {link.label}

@@ -59,7 +59,7 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 md:p-6 bg-black/90 backdrop-blur-xl overflow-hidden">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 md:p-6 bg-ink/90 backdrop-blur-xl overflow-hidden">
         <div
           className="absolute inset-0 cursor-pointer"
           onClick={onClose}
@@ -88,7 +88,7 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
               <a
                 href="/resume.pdf"
                 download="Takshak_Singhania_Resume.pdf"
-                className="flex items-center space-x-1.5 px-3 py-1.5 bg-beige text-black hover:bg-beige-warm rounded text-xs font-mono font-semibold transition-colors"
+                className="flex items-center space-x-1.5 px-3 py-1.5 bg-pink text-ink hover:bg-white rounded text-xs font-mono font-semibold transition-colors"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>DOWNLOAD</span>
@@ -98,7 +98,7 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
                 href="/resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-1.5 border border-surface-border text-text-muted hover:text-beige hover:border-beige/40 rounded transition-colors hidden sm:block"
+                className="p-1.5 border border-surface-border text-text-muted hover:text-pink hover:border-pink/40 rounded transition-colors hidden sm:block"
                 title="Open in new tab"
               >
                 <ExternalLink className="w-4 h-4" />
@@ -106,7 +106,7 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
 
               <button
                 onClick={onClose}
-                className="p-1.5 border border-surface-border text-text-muted hover:text-beige hover:border-beige/40 rounded transition-colors cursor-pointer"
+                className="p-1.5 border border-surface-border text-text-muted hover:text-pink hover:border-pink/40 rounded transition-colors cursor-pointer"
                 aria-label="Close resume viewer"
               >
                 <X className="w-4 h-4" />
@@ -115,7 +115,7 @@ export default function ResumeViewer({ isOpen, onClose }: ResumeViewerProps) {
           </div>
 
           {/* Embedded PDF Viewer */}
-          <div className="flex-1 w-full bg-neutral-900 overflow-hidden">
+          <div className="flex-1 w-full bg-ink overflow-hidden">
             <iframe
               src="/resume.pdf#toolbar=0&navpanes=0"
               className="w-full h-full border-0"

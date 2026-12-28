@@ -67,18 +67,18 @@ export default function IdentityCard3D() {
           rotateY: springRotY,
           transformStyle: "preserve-3d",
         }}
-        className="relative w-56 sm:w-64 h-32 sm:h-36 rounded-lg bg-gradient-to-br from-[#161514] via-[#0F0E0D] to-[#080707] border border-beige/15 shadow-2xl overflow-hidden cursor-pointer transition-[border-color,box-shadow] duration-300 hover:border-beige/35 hover:shadow-tactile-hover focus:outline-none focus-visible:ring-1 focus-visible:ring-beige"
+        className="relative w-56 sm:w-64 h-32 sm:h-36 rounded-lg bg-ink border border-pink/15 shadow-2xl overflow-hidden cursor-pointer transition-[border-color,box-shadow] duration-300 hover:border-pink/35 hover:shadow-tactile-hover focus:outline-none focus-visible:ring-1 focus-visible:ring-pink"
       >
         {/* Dynamic Specular Sheen */}
         <div
           className="absolute inset-0 pointer-events-none transition-opacity duration-300"
           style={{
-            background: `radial-gradient(circle at ${specular.x}% ${specular.y}%, rgba(231,224,210,${specular.opacity}), transparent 60%)`,
+            background: `radial-gradient(circle at ${specular.x}% ${specular.y}%, rgba(255,177,200,${specular.opacity}), transparent 60%)`,
           }}
         />
 
         {/* Top Edge Refraction Catch */}
-        <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-beige/30 to-transparent" />
+        <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-pink/30 to-transparent" />
 
         {/* 3D Flipping Content Wrapper */}
         <motion.div
@@ -89,13 +89,13 @@ export default function IdentityCard3D() {
         >
           {/* Front Face: English TAKSHAK SINGHANIA */}
           <div className="absolute inset-0 flex flex-col items-center justify-center p-6 [backface-visibility:hidden] [-webkit-backface-visibility:hidden]">
-            <div className="text-sm sm:text-base font-bold tracking-[0.18em] text-[#F5F5F5] uppercase font-sans">
+            <div className="text-sm sm:text-base font-bold tracking-[0.18em] text-text-main uppercase font-sans">
               TAKSHAK
             </div>
             <div className="text-xs sm:text-sm font-semibold tracking-[0.2em] text-white uppercase font-sans mt-0.5">
               SINGHANIA
             </div>
-            <div className="text-[9px] font-mono tracking-widest text-text-subtle mt-2 opacity-60">
+            <div className="text-[9px] font-mono tracking-widest text-text-muted mt-2">
               CLICK TO FLIP
             </div>
           </div>
@@ -105,10 +105,10 @@ export default function IdentityCard3D() {
             <div className="text-base sm:text-lg font-bold tracking-wider text-white">
               तक्षक
             </div>
-            <div className="text-sm sm:text-base font-medium tracking-wider text-[#F5F5F5] mt-0.5">
+            <div className="text-sm sm:text-base font-medium tracking-wider text-text-main mt-0.5">
               सिंघानिया
             </div>
-            <div className="text-[9px] font-mono tracking-widest text-text-subtle mt-2 opacity-60">
+            <div className="text-[9px] font-mono tracking-widest text-text-muted mt-2">
               CLICK TO FLIP
             </div>
           </div>
