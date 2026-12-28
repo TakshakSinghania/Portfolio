@@ -27,7 +27,7 @@ export default function Home() {
         )}
       </AnimatePresence>
 
-      <main className="relative bg-base text-text-main min-h-screen overflow-x-hidden selection:bg-white selection:text-black">
+      <main className="relative bg-ink text-text-main min-h-screen overflow-x-clip ">
         {/* Persistent Minimal Header */}
         <Navigation onOpenResume={() => setResumeOpen(true)} />
 

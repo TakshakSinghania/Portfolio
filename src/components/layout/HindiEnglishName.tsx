@@ -32,8 +32,8 @@ export default function HindiEnglishName({
     }
   };
 
-  const primaryTextColor = isScrolled ? "text-[#F5F5F7]" : "text-[#0A0A0A]";
-  const secondaryTextColor = isScrolled ? "text-text-muted" : "text-[#0A0A0A]/60";
+  const primaryTextColor = isScrolled ? "text-text-main" : "text-ink";
+  const secondaryTextColor = isScrolled ? "text-text-muted" : "text-ink/60";
 
   return (
     <button

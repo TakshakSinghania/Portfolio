@@ -138,7 +138,7 @@ export function Skiper8({ onComplete }: Skiper8Props) {
       variants={slideUp}
       initial="initial"
       exit="exit"
-      className="fixed inset-x-0 top-0 h-screen z-[9999] flex items-center justify-center bg-[#F5F3EE] select-none cursor-wait overflow-hidden"
+      className="fixed inset-x-0 top-0 h-screen z-[9999] flex items-center justify-center bg-pink select-none cursor-wait overflow-hidden"
       aria-label="Loading greetings"
       role="status"
     >
@@ -150,9 +150,9 @@ export function Skiper8({ onComplete }: Skiper8Props) {
               variants={textOpacity}
               initial="initial"
               animate="enter"
-              className="flex items-center text-3xl sm:text-5xl md:text-6xl font-sans font-medium tracking-tight text-[#0A0A0A]"
+              className="flex items-center text-3xl sm:text-5xl md:text-6xl font-sans font-medium tracking-tight text-ink"
             >
-              <span className="inline-block w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#0A0A0A] mr-3 sm:mr-4 shrink-0" />
+              <span className="inline-block w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-ink mr-3 sm:mr-4 shrink-0" />
               <span>{WORDS[index]}</span>
             </motion.p>
           </div>
@@ -167,7 +167,7 @@ export function Skiper8({ onComplete }: Skiper8Props) {
               variants={curve}
               initial="initial"
               exit="exit"
-              fill="#F5F3EE"
+              className="fill-pink"
             />
           </svg>
         </>

@@ -2,23 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --bg-base: #060606;
-  --bg-surface: #0D0D0E;
-  --bg-surface-elevated: #151517;
-  --bg-warm-light: #F5F3EE;
-  --text-primary: #F5F3EE;
-  --text-secondary: #A89F91;
-  --text-tertiary: #5A5349;
-  --border-subtle: rgba(231, 224, 210, 0.10);
-  --border-light-catch: rgba(231, 224, 210, 0.22);
-  --accent-beige: #E7E0D2;
-  --accent-beige-muted: #8C8275;
-}
-
 html {
-  background-color: var(--bg-base);
-  color: var(--text-primary);
+  background-color: theme("colors.ink");
+  color: theme("colors.text-main");
   scroll-behavior: auto;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -26,19 +12,17 @@ html {
 }
 
 body {
-  background-color: var(--bg-base);
-  color: var(--text-primary);
+  background-color: theme("colors.ink");
+  color: theme("colors.text-main");
   overflow-x: hidden;
   min-height: 100vh;
   margin: 0;
   padding: 0;
-  selection-background-color: #ffffff;
-  selection-color: #000000;
 }
 
 ::selection {
-  background: #ffffff;
-  color: #000000;
+  background: theme("colors.butter");
+  color: theme("colors.ink");
 }
 
 /* 3D Context Utilities */
@@ -79,16 +63,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #060606;
+  background: theme("colors.ink");
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2A2722;
+  background: theme("colors.text-subtle");
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #453F37;
+  background: theme("colors.pink");
 }
 
 /* Lenis smooth scrolling rules */

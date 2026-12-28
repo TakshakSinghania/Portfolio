@@ -1,115 +1,102 @@
 "use client";
 
-import React from "react";
+import React, { useRef, useState } from "react";
 import ScrollHeading from "@/components/ui/ScrollHeading";
+import WaitingCrowd from "./WaitingCrowd";
 import { RESUME_DATA } from "@/data/resume";
-import { ArrowUpRight, ArrowUp } from "lucide-react";
+
+const { email, github, linkedin, codechef } = RESUME_DATA.contact;
+
+const LINKS = [
+  { label: "LinkedIn", href: linkedin },
+  { label: "GitHub", href: github },
+  { label: "CodeChef", href: codechef },
+  { label: "Resume", href: "/resume.pdf" },
+];
+
+const BUTTON =
+  "px-5 py-2.5 rounded-full border-2 border-ink text-sm font-semibold cursor-pointer transition-colors hover:bg-ink hover:text-pink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-pink";
 
 export default function Footer() {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  const waveRef = useRef<(() => void) | null>(null);
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+    } catch {
+      return; // clipboard blocked: the address is still there to select or click
+    }
+    setCopied(true);
+    waveRef.current?.();
+    setTimeout(() => setCopied(false), 2500);
   };
 
   return (
-    <footer id="contact" className="w-full py-24 md:py-32 px-6 md:px-12 lg:px-16 xl:px-20 border-t border-surface-border">
-      {/* Monumental Editorial Headline */}
-      <div className="py-12 select-none">
-        <div className="text-[11px] font-mono tracking-widest text-text-muted mb-4">
-          03 // CONTACT &amp; COLLABORATION
-        </div>
-
+    <footer id="contact" className="relative w-full overflow-hidden bg-pink text-ink">
+      <div className="px-6 md:px-12 lg:px-16 xl:px-20 pt-24 md:pt-32 grid lg:grid-cols-12 gap-x-8 gap-y-12">
         <ScrollHeading
-          isMonumental
-          className="editorial-headline text-white font-bold leading-[0.88] tracking-tighter"
-          lines={[
-            { text: "LET'S", direction: "left" },
-            { text: "BUILD", direction: "rotate", className: "text-text-muted" },
-            {
-              text: "SOMETHING.",
-              direction: "right",
-              className:
-                "text-transparent bg-clip-text bg-gradient-to-r from-white via-beige to-text-muted",
-            },
-          ]}
+          as="h2"
+          className="lg:col-span-7 font-bold tracking-tighter leading-[0.95] text-[clamp(2.75rem,6.6vw,7rem)]"
+          lines={[{ text: "They stopped" }, { text: "walking. Now" }, { text: "say something." }]}
         />
-      </div>
 
-      {/* Verified Contact Links */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-12 pb-16 border-t border-surface-border font-mono text-xs">
-        <a
-          href={`mailto:${RESUME_DATA.contact.email}`}
-          className="p-5 rounded bg-surface border border-surface-border hover:border-beige/40 transition-all group flex flex-col justify-between h-32"
-        >
-          <div className="text-[10px] text-text-subtle tracking-widest uppercase">
-            EMAIL DIRECT
-          </div>
-          <div className="flex items-center justify-between text-white font-bold group-hover:text-beige transition-colors">
-            <span className="truncate">{RESUME_DATA.contact.email}</span>
-            <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 flex-shrink-0 ml-1 text-beige" />
-          </div>
-        </a>
+        <div className="lg:col-span-5 lg:max-w-md lg:justify-self-end lg:pt-3 space-y-7">
+          <p className="text-lg leading-relaxed">
+            At the top of the page this crowd walked straight past you. Down here they wait, and they look
+            where you point. I&apos;m looking for software engineering roles, so if you have one, say hello.
+          </p>
 
-        <a
-          href={RESUME_DATA.contact.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="p-5 rounded bg-surface border border-surface-border hover:border-beige/40 transition-all group flex flex-col justify-between h-32"
-        >
-          <div className="text-[10px] text-text-subtle tracking-widest uppercase">
-            GITHUB PROFILE
+          <div className="space-y-4">
+            <a
+              href={`mailto:${email}`}
+              className="block w-fit max-w-full break-all text-xl md:text-2xl font-bold tracking-tight underline decoration-[3px] decoration-tomato underline-offset-[6px] hover:decoration-ink"
+            >
+              {email}
+            </a>
+            <button onClick={copyEmail} className={BUTTON}>
+              <span aria-live="polite">{copied ? "Copied. The crowd approves." : "Copy email"}</span>
+            </button>
           </div>
-          <div className="flex items-center justify-between text-white font-bold group-hover:text-beige transition-colors">
-            <span>TakshakSinghania</span>
-            <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-beige" />
-          </div>
-        </a>
 
-        <a
-          href={RESUME_DATA.contact.linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="p-5 rounded bg-surface border border-surface-border hover:border-beige/40 transition-all group flex flex-col justify-between h-32"
-        >
-          <div className="text-[10px] text-text-subtle tracking-widest uppercase">
-            LINKEDIN NETWORK
-          </div>
-          <div className="flex items-center justify-between text-white font-bold group-hover:text-beige transition-colors">
-            <span className="truncate">takshak-singhania-a67661292</span>
-            <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 flex-shrink-0 ml-1 text-beige" />
-          </div>
-        </a>
-
-        <a
-          href={RESUME_DATA.contact.codechef}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="p-5 rounded bg-surface border border-surface-border hover:border-beige/40 transition-all group flex flex-col justify-between h-32"
-        >
-          <div className="text-[10px] text-text-subtle tracking-widest uppercase">
-            CODECHEF 3-STAR
-          </div>
-          <div className="flex items-center justify-between text-white font-bold group-hover:text-beige transition-colors">
-            <span>takshak19</span>
-            <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-beige" />
-          </div>
-        </a>
-      </div>
-
-      {/* Sub-Footer Identity Bar */}
-      <div className="pt-8 border-t border-surface-border flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono text-text-muted">
-        <div className="flex items-center space-x-3">
-          <span className="text-white font-bold">तक्षक सिंघानिया</span>
-          <span className="text-text-subtle">/</span>
-          <span className="text-beige/90">TAKSHAK SINGHANIA</span>
+          <ul className="flex flex-wrap gap-x-6 gap-y-3 text-lg font-semibold">
+            {LINKS.map((link) => (
+              <li key={link.label}>
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-2 decoration-ink/30 underline-offset-4 hover:decoration-ink"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
+      </div>
 
-        <button
-          onClick={scrollToTop}
-          className="flex items-center space-x-2 text-text-main hover:text-beige transition-colors cursor-pointer"
-        >
-          <span>BACK TO TOP</span>
-          <ArrowUp className="w-3.5 h-3.5 text-beige" />
+      <div className="px-6 md:px-12 lg:px-16 xl:px-20 mt-14 md:mt-20 flex flex-wrap items-center gap-3">
+        <button onClick={() => waveRef.current?.()} className={`${BUTTON} motion-reduce:hidden`}>
+          Start a wave
         </button>
+        <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className={BUTTON}>
+          Back to top
+        </button>
+      </div>
+
+      {/* The name stands behind the crowd, like letters on a hillside. */}
+      <div className="relative mt-8 md:mt-4 select-none">
+        <div
+          aria-hidden="true"
+          className="text-center font-bold text-tomato leading-[0.8] tracking-[-0.06em] text-[23.5vw] whitespace-nowrap"
+        >
+          TAKSHAK
+        </div>
+        <WaitingCrowd
+          waveRef={waveRef}
+          className="relative block w-full h-[210px] sm:h-[280px] lg:h-[360px] -mt-[9vw]"
+        />
       </div>
     </footer>
   );

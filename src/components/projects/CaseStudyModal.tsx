@@ -97,7 +97,7 @@ export default function CaseStudyModal({
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-8 bg-black/90 backdrop-blur-xl overflow-hidden">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-8 bg-ink/90 backdrop-blur-xl overflow-hidden">
         {/* Backdrop dismiss */}
         <div
           className="absolute inset-0 cursor-pointer"
@@ -119,7 +119,6 @@ export default function CaseStudyModal({
           exit={{ opacity: 0, scale: 0.96, y: 20 }}
           transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
           className="relative w-full max-w-4xl max-h-[90vh] md:max-h-[92vh] overflow-y-auto overscroll-contain rounded-none md:rounded-lg bg-surface border border-surface-border-bright p-6 md:p-10 shadow-2xl z-10 focus:outline-none select-text"
-          style={isSentosa ? { borderColor: "rgba(100, 146, 179, 0.4)" } : {}}
         >
           {/* Header Bar: Clean Number and Category (No Year) */}
           <div className="flex items-center justify-between pb-6 border-b border-surface-border">
@@ -155,7 +154,7 @@ export default function CaseStudyModal({
                   href={project.demoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center space-x-2 px-4 py-2 bg-beige hover:bg-beige-warm text-black font-semibold rounded text-xs font-mono tracking-wider transition-all shadow-sm"
+                  className="flex items-center space-x-2 px-4 py-2 bg-pink hover:bg-white text-ink font-semibold rounded text-xs font-mono tracking-wider transition-all shadow-sm"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
                   <span>LIVE DEMO</span>
@@ -166,7 +165,7 @@ export default function CaseStudyModal({
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center space-x-2 px-4 py-2 bg-white/10 hover:bg-white text-white hover:text-black rounded text-xs font-mono tracking-wider transition-all"
+                  className="flex items-center space-x-2 px-4 py-2 bg-white/10 hover:bg-white text-white hover:text-ink rounded text-xs font-mono tracking-wider transition-all"
                 >
                   <Github className="w-3.5 h-3.5" />
                   <span>VIEW REPOSITORY</span>
@@ -178,15 +177,15 @@ export default function CaseStudyModal({
 
           {/* Sentosa Stroll Illustration Banner if applicable */}
           {isSentosa && (
-            <div className="relative w-full rounded bg-sentosa-paper p-6 mb-8 flex flex-col sm:flex-row items-center justify-between gap-6 border border-sentosa-border">
-              <div className="space-y-2 text-sentosa-charcoal">
-                <span className="text-[10px] font-mono tracking-widest uppercase font-bold text-sentosa-deep">
+            <div className="relative w-full rounded bg-mint p-6 mb-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+              <div className="space-y-2 text-ink">
+                <span className="text-[10px] font-mono tracking-widest uppercase font-bold text-ink">
                   AUTHENTIC BRAND IDENTITY
                 </span>
                 <h4 className="text-xl font-serif font-semibold">
                   Sentosa — The Coffee Unit
                 </h4>
-                <p className="text-xs text-sentosa-taupe max-w-md">
+                <p className="text-xs text-ink/75 max-w-md">
                   Quiet, tactile restaurant craft meets modern tabletop technology. Warm paper textures, phone OTP checkout, and instant WebSocket kitchen ticket synchronization.
                 </p>
               </div>
@@ -206,78 +205,78 @@ export default function CaseStudyModal({
           <div className="space-y-10 py-6 border-t border-surface-border text-sm leading-relaxed text-text-muted">
             {/* 01 Overview */}
             <div className="space-y-3">
-              <h3 className="text-xs font-mono tracking-widest text-text-main uppercase">
-                01 // OVERVIEW
+              <h3 className="text-base font-semibold text-text-main">
+                Overview
               </h3>
               <p>{project.overview}</p>
             </div>
 
             {/* 02 Problem Statement */}
             <div className="space-y-3">
-              <h3 className="text-xs font-mono tracking-widest text-text-main uppercase">
-                02 // PROBLEM STATEMENT
+              <h3 className="text-base font-semibold text-text-main">
+                The problem
               </h3>
               <p>{project.problem}</p>
             </div>
 
             {/* 03 System Architecture */}
             <div className="space-y-4">
-              <h3 className="text-xs font-mono tracking-widest text-text-main uppercase">
-                03 // ARCHITECTURE HIGHLIGHTS
+              <h3 className="text-base font-semibold text-text-main">
+                How it works
               </h3>
 
               {/* Compact Sentosa Pipeline Visualization */}
               {isSentosa && (
-                <div className="p-4 sm:p-5 rounded bg-surface-elevated border border-sentosa-blue/30 space-y-4">
-                  <div className="flex items-center justify-between text-[10px] font-mono tracking-widest text-sentosa-blue uppercase font-semibold border-b border-surface-border pb-2">
+                <div className="p-4 sm:p-5 rounded bg-surface-elevated border border-pink/30 space-y-4">
+                  <div className="flex items-center justify-between text-[10px] font-mono tracking-widest text-pink uppercase font-semibold border-b border-surface-border pb-2">
                     <span>END-TO-END TRANSACTION &amp; KDS PIPELINE</span>
                     <span>ROOM-SCOPED WEBSOCKETS</span>
                   </div>
 
                   {/* Visual Step-by-Step Flow */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 text-xs font-mono">
-                    <div className="p-3 rounded bg-black/50 border border-surface-border">
-                      <div className="text-[9px] text-sentosa-blue font-bold">01 // CLIENT</div>
+                    <div className="p-3 rounded bg-ink/50 border border-surface-border">
+                      <div className="text-[9px] text-pink font-bold">01 // CLIENT</div>
                       <div className="text-white font-bold mt-1">Tabletop QR PWA</div>
                       <div className="text-[11px] text-text-muted mt-1 font-sans">
                         16-char crypto session token, local cart, phone OTP.
                       </div>
                     </div>
 
-                    <div className="p-3 rounded bg-black/50 border border-surface-border">
-                      <div className="text-[9px] text-sentosa-blue font-bold">02 // GATEWAY</div>
+                    <div className="p-3 rounded bg-ink/50 border border-surface-border">
+                      <div className="text-[9px] text-pink font-bold">02 // GATEWAY</div>
                       <div className="text-white font-bold mt-1">Express REST API</div>
                       <div className="text-[11px] text-text-muted mt-1 font-sans">
                         Authoritative price &amp; 5% GST recalculation. Zero client tampering.
                       </div>
                     </div>
 
-                    <div className="p-3 rounded bg-black/50 border border-surface-border">
-                      <div className="text-[9px] text-sentosa-blue font-bold">03 // PERSISTENCE</div>
+                    <div className="p-3 rounded bg-ink/50 border border-surface-border">
+                      <div className="text-[9px] text-pink font-bold">03 // PERSISTENCE</div>
                       <div className="text-white font-bold mt-1">PostgreSQL + Prisma</div>
                       <div className="text-[11px] text-text-muted mt-1 font-sans">
                         ACID transaction, row-level locks on peak order bursts.
                       </div>
                     </div>
 
-                    <div className="p-3 rounded bg-black/50 border border-surface-border">
-                      <div className="text-[9px] text-sentosa-blue font-bold">04 // DISPATCH</div>
+                    <div className="p-3 rounded bg-ink/50 border border-surface-border">
+                      <div className="text-[9px] text-pink font-bold">04 // DISPATCH</div>
                       <div className="text-white font-bold mt-1">Socket.IO Rooms</div>
                       <div className="text-[11px] text-text-muted mt-1 font-sans">
                         &lt;150ms full-duplex broadcast to private kitchen room.
                       </div>
                     </div>
 
-                    <div className="p-3 rounded bg-black/50 border border-surface-border">
-                      <div className="text-[9px] text-sentosa-blue font-bold">05 // KITCHEN</div>
+                    <div className="p-3 rounded bg-ink/50 border border-surface-border">
+                      <div className="text-[9px] text-pink font-bold">05 // KITCHEN</div>
                       <div className="text-white font-bold mt-1">Live KDS Display</div>
                       <div className="text-[11px] text-text-muted mt-1 font-sans">
                         Audio bell chime, modifier pills, one-tap state changes.
                       </div>
                     </div>
 
-                    <div className="p-3 rounded bg-black/50 border border-surface-border">
-                      <div className="text-[9px] text-sentosa-blue font-bold">06 // SETTLEMENT</div>
+                    <div className="p-3 rounded bg-ink/50 border border-surface-border">
+                      <div className="text-[9px] text-pink font-bold">06 // SETTLEMENT</div>
                       <div className="text-white font-bold mt-1">Razorpay Webhooks</div>
                       <div className="text-[11px] text-text-muted mt-1 font-sans">
                         Constant-time HMAC-SHA256 signature verification.
@@ -299,8 +298,8 @@ export default function CaseStudyModal({
 
             {/* 04 Technical Decisions */}
             <div className="space-y-4">
-              <h3 className="text-xs font-mono tracking-widest text-text-main uppercase">
-                04 // TECHNICAL DECISIONS &amp; RATIONALE
+              <h3 className="text-base font-semibold text-text-main">
+                Decisions and why
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {project.technicalDecisions.map((tech, i) => (
@@ -319,14 +318,14 @@ export default function CaseStudyModal({
 
             {/* 05 Verified Results & Evidence */}
             <div className="space-y-3">
-              <h3 className="text-xs font-mono tracking-widest text-text-main uppercase">
-                05 // VERIFIED RESULTS &amp; METRICS
+              <h3 className="text-base font-semibold text-text-main">
+                Results
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {project.results.map((res, i) => (
                   <div
                     key={i}
-                    className="p-3.5 rounded bg-black/40 border border-surface-border flex items-center justify-between"
+                    className="p-3.5 rounded bg-ink/40 border border-surface-border flex items-center justify-between"
                   >
                     <div>
                       <div className="text-[11px] text-text-muted font-mono">
@@ -337,7 +336,7 @@ export default function CaseStudyModal({
                       </div>
                     </div>
                     {res.verified && (
-                      <CheckCircle className="w-4 h-4 text-emerald-400 flex-shrink-0 ml-2" />
+                      <CheckCircle className="w-4 h-4 text-pink flex-shrink-0 ml-2" />
                     )}
                   </div>
                 ))}
@@ -346,8 +345,8 @@ export default function CaseStudyModal({
 
             {/* Tech Stack List */}
             <div className="space-y-3 pt-4 border-t border-surface-border">
-              <h3 className="text-xs font-mono tracking-widest text-text-main uppercase">
-                TECH STACK
+              <h3 className="text-base font-semibold text-text-main">
+                Built with
               </h3>
               <div className="flex flex-wrap gap-2">
                 {project.stack.map((item) => (
