@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import HindiEnglishName from "./HindiEnglishName";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+import { scrollPageTo } from "@/lib/utils";
 
 interface NavigationProps {
   onOpenResume?: () => void;
@@ -24,7 +25,7 @@ export default function Navigation({ onOpenResume }: NavigationProps) {
     setMobileMenuOpen(false);
     const element = document.getElementById(id);
     if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
+      scrollPageTo(element);
     }
   };
 
@@ -46,7 +47,7 @@ export default function Navigation({ onOpenResume }: NavigationProps) {
         {/* Left: Signature Brand Name */}
         <HindiEnglishName
           isScrolled={isScrolled}
-          onNavigateTop={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          onNavigateTop={() => scrollPageTo(0)}
         />
 
         {/* Right: Desktop Editorial Navigation */}

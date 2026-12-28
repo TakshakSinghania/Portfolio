@@ -121,7 +121,8 @@ export default function WaitingCrowd({ waveRef, className = "" }: WaitingCrowdPr
     };
 
     const seen = new IntersectionObserver(
-      ([entry]) => {
+      (entries) => {
+        const entry = entries[entries.length - 1]; // a busy page reports several at once
         cancelAnimationFrame(frame);
         if (!entry.isIntersecting) return;
         frame = requestAnimationFrame(tick);

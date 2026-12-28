@@ -177,7 +177,8 @@ export default function BrickWall({ onOpen }: { onOpen: (project: Project) => vo
       if (pointer?.id === e.pointerId) pointer = null;
     };
 
-    const observer = new IntersectionObserver(([entry]) => {
+    const observer = new IntersectionObserver((entries) => {
+      const entry = entries[entries.length - 1]; // a busy page reports several at once
       cancelAnimationFrame(frame);
       lastScroll = null;
       aim = null;

@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
+import { scrollPageTo } from "@/lib/utils";
 
 interface HindiEnglishNameProps {
   className?: string;
@@ -21,7 +22,7 @@ export default function HindiEnglishName({
     if (onNavigateTop) {
       onNavigateTop();
     } else {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      scrollPageTo(0);
     }
   };
 

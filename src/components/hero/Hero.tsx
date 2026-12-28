@@ -5,12 +5,13 @@ import { motion } from "framer-motion";
 import CrowdCanvas from "./CrowdCanvas";
 import IdentityCard3D from "./IdentityCard3D";
 import ScrollHeading from "@/components/ui/ScrollHeading";
+import { scrollPageTo } from "@/lib/utils";
 import { ArrowDown } from "lucide-react";
 
 export default function Hero() {
   const scrollToProjects = () => {
     const el = document.getElementById("projects");
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+    if (el) scrollPageTo(el);
   };
 
   return (
