@@ -20,9 +20,6 @@ export const metadata: Metadata = {
     "TypeScript",
     "Node.js",
   ],
-  icons: {
-    icon: "/favicon.ico",
-  },
 };
 
 export const viewport: Viewport = {
